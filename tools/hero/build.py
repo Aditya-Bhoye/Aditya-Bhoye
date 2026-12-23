@@ -1,10 +1,10 @@
-"""Builds assets/banner.svg: a sky banner with floating 3D shapes and app logos.
+"""Builds assets/banner-v2.svg: a sky banner with floating 3D shapes and app logos.
 
-  python tools/hero/build.py Fredoka.ttf     (run from the repository root)
+  python tools/hero/build.py PlusJakartaSans.ttf     (run from the repository root)
 
 sprites.webp is a 4x3 sheet of 440 px renders made by scene.js (three.js),
 with soft shadows added by shadow.py.
-Text is drawn as outlines from Fredoka (SIL Open Font License), so it looks
+Text is drawn as outlines from Plus Jakarta Sans (SIL Open Font License), so it looks
 the same on every device. CSS and SMIL only, so it plays in a README <img>.
 """
 import sys, io, math, random, base64, os
@@ -24,7 +24,7 @@ def face(wght):
     s = Subsetter(opt)  # only the letters used, or instancing takes half a minute
     s.populate(unicodes=range(32, 127))
     s.subset(font)
-    return instantiateVariableFont(font, {"wght": wght, "wdth": 100}, optimize=False)
+    return instantiateVariableFont(font, {"wght": wght}, optimize=False)
 
 def line(font, text, size, cx, y, track=0):
     gs, cmap, k = font.getGlyphSet(), font.getBestCmap(), size / font["head"].unitsPerEm
@@ -36,9 +36,9 @@ def line(font, text, size, cx, y, track=0):
         x += a
     return pen.getCommands(), w
 
-bold, semi = face(700), face(500)
-name, nw = line(bold, "Aditya Bhoye", 104, CX, 170, 1)
-sub, _ = line(semi, "Full-stack and machine learning engineer", 25, CX, 222)
+bold, semi = face(800), face(600)
+name, nw = line(bold, "Aditya Bhoye", 98, CX, 166, -3)
+sub, _ = line(semi, "Full-stack and machine learning engineer", 23, CX, 215)
 
 # Floating things: sheet index, centre x, centre y, size, seconds, delay, drift, tilt
 ITEMS = [
@@ -87,7 +87,7 @@ TITLES = ["Founder of Veron and Homedex", "Desktop, phone and web apps", "Rust, 
 L = 3.5 * len(TITLES)
 pills = []
 for n, s in enumerate(TITLES):
-    d, _ = line(semi, s, 23, CX, 281)
+    d, _ = line(semi, s, 21, CX, 280)
     a, z = n / len(TITLES), (n + 1) / len(TITLES)
     e = .4 / L
     if n == 0: v, k = "1;1;0;0;1", f"0;{z - e:.4f};{z:.4f};{1 - e:.4f};1"
@@ -106,7 +106,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <g clip-path="url(#card)">
 <rect width="{W}" height="{H}" fill="url(#sky)"/>
 {"".join(uses)}
-<path d="{name}" fill="#0a5fc4" opacity=".28" transform="translate(0 5)"/>
+<path d="{name}" fill="#0a5fc4" opacity=".22" transform="translate(0 2.5)"/>
 <path d="{name}" fill="#fff"/><path d="{name}" fill="url(#sweep)"/>
 {"".join(glints)}
 <path d="{sub}" fill="#fff"/>
@@ -115,5 +115,5 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 </g>
 </svg>
 '''
-open("assets/banner.svg", "w", encoding="utf-8", newline="\n").write(svg)
+open(sys.argv[2] if len(sys.argv) > 2 else "assets/banner-v2.svg", "w", encoding="utf-8", newline="\n").write(svg)
 print("name width", round(nw), "| svg KB", len(svg) // 1024)
