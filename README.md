@@ -4,7 +4,7 @@
 
 <br />
 
-<a href="https://linkedin.com/in/aditya-bhoye-908597357"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" /></a> <a href="mailto:adibhoye@gmail.com"><img src="https://img.shields.io/badge/Email-FF3D77?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a> <a href="https://github.com/Aditya-Bhoye?tab=repositories"><img src="https://img.shields.io/badge/Repositories-9B5CFF?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repositories" /></a>
+<a href="https://adityabhoye.dev"><img src="https://img.shields.io/badge/Website-E4572E?style=for-the-badge&logo=googlechrome&logoColor=white" alt="My website, adityabhoye.dev" /></a> <a href="https://linkedin.com/in/aditya-bhoye-908597357"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" /></a> <a href="mailto:adibhoye@gmail.com"><img src="https://img.shields.io/badge/Email-FF3D77?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 
 </div>
 
