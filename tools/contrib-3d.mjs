@@ -1,6 +1,7 @@
 // Draws the last year of contributions as an isometric 3D graph, with a snake
-// that crawls from one commit day to the next and eats each block as it goes.
-// When the last block is gone, the graph regrows and the loop starts again.
+// that crawls from one commit day to the next, eats each block and grows longer.
+// A score counts what it has eaten. When the last block is gone, the graph
+// regrows and the loop starts again. The sky matches the profile banner.
 // Pure SVG + CSS @keyframes, so it animates inside a README <img>.
 //
 //   GH_TOKEN=... node tools/contrib-3d.mjs [out-dir]
@@ -52,7 +53,7 @@ const V = { x: -8, y: 8 };     // one day
 const GAP = 0.82;              // block footprint, so the grid reads as cells
 const MIN_H = 4;
 const MAX_H = 46;
-const MARGIN = 24;
+const MARGIN = 26;
 
 function layout(weeks) {
   const ox = MARGIN + 7 * -V.x;
@@ -61,11 +62,12 @@ function layout(weeks) {
     // centre of a cell on the ground
     at: (w, d) => ({ x: ox + (w + 0.5) * U.x + (d + 0.5) * V.x, y: oy + (w + 0.5) * U.y + (d + 0.5) * V.y }),
     width: Math.ceil(ox + weeks * U.x + MARGIN),
-    height: Math.ceil(oy + weeks * U.y + 7 * V.y + MARGIN),
+    height: Math.ceil(oy + weeks * U.y + 7 * V.y + MARGIN + 18),
   };
 }
 
 const f = (n) => +n.toFixed(2);
+const f4 = (n) => +n.toFixed(3); // finer, for keyframe times
 // A cell's top face, centred on 0,0 and scaled by k.
 const face = (k) => {
   const ux = (U.x * k) / 2, uy = (U.y * k) / 2, vx = (V.x * k) / 2, vy = (V.y * k) / 2;
@@ -120,23 +122,15 @@ function route(cells) {
 // ---------------------------------------------------------------- themes
 
 const THEMES = {
-  dark: {
-    bg: "#0d1117", tile: "#161b22", tileEdge: "#21262d", text: "#e6edf3", muted: "#8b949e",
-    levels: ["#4c2a9e", "#9b5cff", "#ff3d77", "#ff9a3d"],
-    head: "#e0f6ff", body: "#22b8ff",
-  },
-  light: {
-    bg: "#ffffff", tile: "#ebedf0", tileEdge: "#d8dce1", text: "#1f2328", muted: "#59636e",
-    levels: ["#c4b5fd", "#8b5cf6", "#ec4899", "#f97316"],
-    head: "#0284c7", body: "#075985",
-  },
+  dark: { sky: ["#0a5fd6", "#2f8df5", "#7fbcff"] },
+  light: { sky: ["#0a84ff", "#4aa5ff", "#b9dcff"] },
 };
+const LEVELS = ["#ffd3e8", "#ff9ccd", "#ff4fa0", "#c9006b"];
+// Front and right faces: deeper pinks, not greys.
+const SIDES = [["#ffa9d2", "#ee7db4"], ["#f56bb0", "#d94894"], ["#d82580", "#b01066"], ["#99004f", "#74003c"]];
+const GREEN = { light: "#d8ff7a", mid: "#4fd64a", deep: "#0b8a3a" };
 
-function shade(hex, k) {
-  const n = parseInt(hex.slice(1), 16);
-  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k));
-  return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
-}
+const SPARK = Array.from({ length: 7 }, (_, i) => { const a = (i / 7) * Math.PI * 2; return `<circle cx="${f(Math.cos(a) * 15)}" cy="${f(Math.sin(a) * 11 - 5)}" r="1.7" fill="${["#ffe14d", "#fff", "#ff7dbd"][i % 3]}"/>`; }).join("");
 
 // ---------------------------------------------------------------- svg
 
@@ -154,7 +148,7 @@ function render(data, theme) {
 
   // Timeline, in seconds: fade in, crawl, pause, regrow, hold.
   const FADE = 0.4;
-  const step = steps.length ? Math.min(0.12, Math.max(0.05, 22 / steps.length)) : 0;
+  const step = steps.length ? Math.min(0.16, Math.max(0.07, 30 / steps.length)) : 0;
   const crawl = Math.max(0, steps.length - 1) * step;
   const PAUSE = 1;
   const REGROW = 1.4;
@@ -179,7 +173,7 @@ function render(data, theme) {
   active.forEach((c, i) => {
     const { x, y } = g.at(c.w, c.d);
     const h = f(height(c.count));
-    const top = t.levels[level(c.count)];
+    const top = LEVELS[level(c.count)];
     const eat = FADE + eatenAt.get(`${c.w},${c.d}`) * step;
     const grow = regrowAt + (c.w / data.weeks) * (REGROW - 0.5);
     const keys = [pct(eat), pct(eat + SINK), pct(grow), pct(grow + 0.5)];
@@ -192,53 +186,144 @@ function render(data, theme) {
     const { front, right } = sides(x, y, GAP);
     blocks.push(
       `<g><title>${c.date}: ${c.count} contribution${c.count === 1 ? "" : "s"}</title>` +
-        `<g transform="${front}"><rect class="s${i}" y="${-h}" width="1" height="${h}" fill="${shade(top, 0.72)}"/></g>` +
-        `<g transform="${right}"><rect class="s${i}" y="${-h}" width="1" height="${h}" fill="${shade(top, 0.55)}"/></g>` +
-        `<g transform="translate(${f(x)},${f(y - h)})"><polygon class="t${i}" points="${face(GAP)}" fill="${top}"/></g></g>`,
+        `<g transform="${front}"><rect class="s${i}" y="${-h}" width="1" height="${h}" fill="${SIDES[level(c.count)][0]}"/></g>` +
+        `<g transform="${right}"><rect class="s${i}" y="${-h}" width="1" height="${h}" fill="${SIDES[level(c.count)][1]}"/></g>` +
+        `<g transform="translate(${f(x)},${f(y - h)})"><polygon class="t${i}" points="${face(GAP)}" fill="${top}" stroke="#fff" stroke-opacity=".55" stroke-width=".6"/></g></g>`,
     );
   });
 
   // The snake: one keyframe stop per grid step; body segments replay the
-  // head's track with a delay of one step each.
+  // head's track a little later, close enough together to read as one body.
   const move = (p) => { const { x, y } = g.at(p.w, p.d); return `translate(${f(x)}px,${f(y)}px)`; };
   const snake = [];
+  const pops = [];
+  const score = [];
+  const eaten = active.map((c) => ({ c, i: eatenAt.get(`${c.w},${c.d}`) })).sort((a, b) => a.i - b.i);
+  const eatTime = (i) => FADE + i * step;
   if (steps.length) {
     const stops = [`0%{transform:${move(steps[0])};opacity:0}`, `${pct(FADE)}%{opacity:1}`];
-    steps.forEach((p, i) => stops.push(`${pct(FADE + i * step)}%{transform:${move(p)}}`));
+    // Straight runs need only their two ends.
+    steps.forEach((p, i) => {
+      const a = steps[i - 1], b = steps[i + 1];
+      if (a && b && b.w - p.w === p.w - a.w && b.d - p.d === p.d - a.d) return;
+      stops.push(`${f4(eatTime(i) / T * 100)}%{transform:${move(p)}}`);
+    });
     stops.push(`${pct(FADE + crawl + PAUSE * 0.6)}%{opacity:1}`, `${pct(regrowAt)}%,100%{transform:${move(steps.at(-1))};opacity:0}`);
     css.push(`@keyframes snake{${stops.join("")}}`);
-    const SEGMENTS = 5;
-    for (let n = SEGMENTS - 1; n >= 0; n--) {
-      const color = n === 0 ? t.head : t.body;
-      const scale = n === 0 ? 0.8 : 0.68 - n * 0.04;
-      const lift = n === 0 ? 7 : 5;
-      css.push(`.k${n}{animation:snake ${T}s linear ${f(n * step)}s infinite both}`);
-      const sd = sides(0, 0, scale);
-      snake.push(
-        `<g class="k${n}">` +
-          `<g transform="${sd.front}"><rect y="${-lift}" width="1" height="${lift}" fill="${shade(color, 0.72)}"/></g>` +
-          `<g transform="${sd.right}"><rect y="${-lift}" width="1" height="${lift}" fill="${shade(color, 0.55)}"/></g>` +
-          `<polygon points="${face(scale)}" transform="translate(0,${-lift})" fill="${color}"/>` +
-          `</g>`,
-      );
+
+    // It starts short and gains a segment each time it eats its next share.
+    const START = 6;
+    const FULL = 20;
+    for (let n = FULL - 1; n >= 1; n--) {
+      const r = f(6.6 - 3.4 * (n / FULL) ** 1.6);
+      css.push(`.k${n}{animation:snake ${T}s linear ${f(n * step * 0.52)}s infinite both}`);
+      let grow = "";
+      if (n >= START) {
+        const e = eaten[Math.floor(((n - START + 1) / (FULL - START + 1)) * (eaten.length - 1))];
+        const at = eatTime(e.i);
+        css.push(`@keyframes g${n}{0%,${pct(at)}%{transform:scale(0)}${pct(at + 0.35)}%,100%{transform:scale(1)}}.g${n}{animation:g${n} ${T}s ease-out infinite}`);
+        grow = ` class="g${n}"`;
+      }
+      snake.push(`<g class="k${n}"><g${grow}><ellipse cy="1.5" rx="${r}" ry="${f(r * 0.55)}" fill="#04306b" opacity=".22"/><circle cy="${f(-r * 0.75)}" r="${r}" fill="url(#${n % 4 === 2 ? "bandy" : "skin"})"/></g></g>`);
     }
+
+    // The head: a ball with a face for each of the four headings.
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const heading = steps.map((p, i) => {
+      const q = steps[i + 1] ?? p, o = steps[i + 1] ? p : steps[i - 1] ?? p;
+      return Math.max(0, dirs.findIndex(([w, d]) => w === q.w - o.w && d === q.d - o.d));
+    });
+    const faces = dirs.map(([w, d], k) => {
+      const vx = w * U.x + d * V.x, vy = w * U.y + d * V.y, len = Math.hypot(vx, vy);
+      const x = vx / len, y = vy / len;
+      const keys = [];
+      heading.forEach((h, i) => { if (i === 0 || (h === k) !== (heading[i - 1] === k)) keys.push(`${i ? f4(eatTime(i) / T * 100) : 0}%{opacity:${h === k ? 1 : 0}}`); });
+      keys.push(`100%{opacity:${heading.at(-1) === k ? 1 : 0}}`);
+      css.push(`@keyframes h${k}{${keys.join("")}}.h${k}{animation:h${k} ${T}s step-end infinite both}`);
+      const eye = (s) => {
+        const ex = f(x * 3 - y * 4 * s), ey = f(-7.4 + y * 2 + x * 3.1 * s);
+        return `<circle cx="${ex}" cy="${ey}" r="2.9" fill="#fff"/><circle cx="${f(ex + x * 1.1)}" cy="${f(ey + y * 1.1)}" r="1.5" fill="#10203a"/><circle cx="${f(ex + x * 1.1 - 0.5)}" cy="${f(ey + y * 1.1 - 0.6)}" r=".5" fill="#fff"/>`;
+      };
+      const tx = x * 8, ty = -4.5 + y * 7;
+      const tongue = `<g class="tongue" style="transform-origin:${f(tx)}px ${f(ty)}px"><path d="M${f(tx)},${f(ty)}l${f(x * 5)},${f(y * 5)}m0,0l${f(x * 2.4 - y * 1.8)},${f(y * 2.4 + x * 1.8)}m${f(-x * 2.4 + y * 1.8)},${f(-y * 2.4 - x * 1.8)}l${f(x * 2.4 + y * 1.8)},${f(y * 2.4 - x * 1.8)}" fill="none" stroke="#ff2d55" stroke-width="1.4" stroke-linecap="round"/></g>`;
+      return `<g class="h${k}">${tongue}${eye(1)}${eye(-1)}</g>`;
+    });
+    css.push(`.k0{animation:snake ${T}s linear infinite both}`,
+      `.tongue{animation:lick 1.1s ease-in-out infinite}@keyframes lick{0%,55%,100%{transform:scale(0)}65%,85%{transform:scale(1)}75%{transform:scale(.7)}}`);
+    snake.push(`<g class="k0"><ellipse cy="2" rx="8" ry="4.4" fill="#04306b" opacity=".25"/><circle cy="-6" r="8.2" fill="url(#skin)"/>${faces.join("")}</g>`);
+
+    // A burst and a "+n" for each day eaten. One set of keyframes, shifted by delay.
+    css.push(`@keyframes burst{0%{transform:scale(.2);opacity:1}${pct(0.5)}%{transform:scale(1);opacity:0}100%{transform:scale(1);opacity:0}}`,
+      `@keyframes plus{0%{transform:translateY(0);opacity:0}${pct(0.12)}%{opacity:1}${pct(0.7)}%{transform:translateY(-20px);opacity:1}${pct(1)}%,100%{transform:translateY(-26px);opacity:0}}`,
+      `.b{animation:burst ${T}s linear infinite backwards;opacity:0}.p{animation:plus ${T}s linear infinite;opacity:0}`);
+    let last = -9;
+    for (const { c, i } of eaten) {
+      const { x, y } = g.at(c.w, c.d);
+      const at = eatTime(i);
+      // Negative delay puts the start of each cycle at the eating time.
+      const delay = f(at - T);
+      pops.push(`<g transform="translate(${f(x)},${f(y)})"><use href="#spark" class="b" style="animation-delay:${delay}s"/>`);
+      if (at - last > 0.5) { pops.push(`<text class="p plus" y="-16" style="animation-delay:${delay}s">+${c.count}</text>`); last = at; }
+      pops.push("</g>");
+    }
+
+    // Score and progress bar, updated at up to 40 points in the run.
+    const marks = [];
+    let sum = 0;
+    const every = Math.max(1, Math.ceil(eaten.length / 40));
+    eaten.forEach(({ c, i }, n) => { sum += c.count; if (n % every === every - 1 || n === eaten.length - 1) marks.push({ at: eatTime(i), sum }); });
+    const all = [{ at: 0, sum: 0 }, ...marks];
+    const X = MARGIN, Y = g.height - MARGIN;
+    all.forEach((m, n) => {
+      const end = all[n + 1]?.at ?? regrowAt + REGROW * 0.5;
+      css.push(`@keyframes n${n}{0%{opacity:${n ? 0 : 1}}${n ? `${pct(m.at)}%{opacity:1}` : ""}${pct(end)}%{opacity:0}${n ? "" : `${pct(regrowAt + REGROW * 0.5)}%{opacity:1}`}100%{opacity:${n ? 0 : 1}}}.n${n}{animation:n${n} ${T}s step-end infinite}`);
+      score.push(`<text class="n${n}" x="${X}" y="${Y - 14}" font-size="22" font-weight="800" fill="#fff"${n ? ' opacity="0"' : ""}>${m.sum}<tspan font-size="12" font-weight="600" dx="6">of ${data.total} eaten</tspan></text>`);
+    });
+    css.push(`@keyframes bar{${all.map((m) => `${pct(m.at)}%{transform:scaleX(${f4(m.sum / sum)})}`).join("")}${pct(regrowAt)}%{transform:scaleX(1)}${pct(regrowAt + REGROW)}%,100%{transform:scaleX(0)}}.bar{transform-origin:${X}px 0;animation:bar ${T}s linear infinite}`);
+    score.push(`<clipPath id="pill"><rect x="${X}" y="${Y - 6}" width="190" height="8" rx="4"/></clipPath><g clip-path="url(#pill)"><rect x="${X}" y="${Y - 6}" width="190" height="8" fill="#fff" opacity=".35"/><rect class="bar" x="${X}" y="${Y - 6}" width="190" height="8" fill="url(#fill)"/></g>`);
   }
 
+  // Month names along the front edge, at the first week of each month.
+  const months = [];
+  let seen = "", lastW = -9;
+  for (const c of data.cells) {
+    const m = c.date.slice(0, 7);
+    if (m === seen) continue;
+    seen = m;
+    if (c.w - lastW < 3 || c.w > data.weeks - 2) continue;
+    lastW = c.w;
+    const p = g.at(c.w, 7.3);
+    months.push(`<text x="${f(p.x)}" y="${f(p.y + 6)}">${new Date(`${m}-15`).toLocaleString("en", { month: "short", timeZone: "UTC" })}</text>`);
+  }
+
+  const R = g.width - MARGIN;
   const label =
-    `<text x="${g.width - MARGIN}" y="${MARGIN + 14}" text-anchor="end" font-size="15" font-weight="600" fill="${t.text}">${data.total} contributions in the last year</text>` +
-    `<text x="${g.width - MARGIN}" y="${MARGIN + 32}" text-anchor="end" font-size="12" fill="${t.muted}">${active.length} active days</text>`;
+    `<text x="${R}" y="${MARGIN + 22}" text-anchor="end" font-size="30" font-weight="800" fill="#fff">${data.total}</text>` +
+    `<text x="${R}" y="${MARGIN + 41}" text-anchor="end" font-size="13" font-weight="600" fill="#fff">contributions in the last year</text>` +
+    `<text x="${R}" y="${MARGIN + 58}" text-anchor="end" font-size="12" fill="#fff" opacity=".9">on ${active.length} active days</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${g.width}" height="${g.height}" viewBox="0 0 ${g.width} ${g.height}" role="img" aria-label="${data.total} contributions in the last year, drawn as a 3D graph that a snake eats">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.sky[0]}"/><stop offset=".5" stop-color="${t.sky[1]}"/><stop offset="1" stop-color="${t.sky[2]}"/></linearGradient>
+<radialGradient id="skin" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="${GREEN.light}"/><stop offset=".45" stop-color="${GREEN.mid}"/><stop offset="1" stop-color="${GREEN.deep}"/></radialGradient>
+<radialGradient id="bandy" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#e08a00"/></radialGradient>
+<linearGradient id="fill"><stop offset="0" stop-color="#ffe14d"/><stop offset="1" stop-color="#ff4fa0"/></linearGradient>
+<g id="spark">${SPARK}</g>
+</defs>
 <style>
-svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+svg{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.plus{font-size:11px;font-weight:800;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0a4fb0;stroke-width:2.5px}
 ${css.join("\n")}
-@media (prefers-reduced-motion:reduce){[class^=s],[class^=t]{animation:none!important}.snake{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.snake,.pops{display:none}}
 </style>
-<rect width="100%" height="100%" rx="10" fill="${t.bg}"/>
+<rect width="100%" height="100%" rx="20" fill="url(#sky)"/>
 ${label}
-<g fill="${t.tile}" stroke="${t.tileEdge}" stroke-width="0.6">${tiles.join("")}</g>
+<g fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".28" stroke-width="0.6">${tiles.join("")}</g>
+<g font-size="10" font-weight="600" fill="#fff" text-anchor="middle">${months.join("")}</g>
 <g>${blocks.join("")}</g>
 <g class="snake">${snake.join("")}</g>
+<g class="pops">${pops.join("")}</g>
+${score.join("")}
 </svg>
 `;
 }

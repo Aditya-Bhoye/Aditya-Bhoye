@@ -46,6 +46,7 @@
         <a href="https://aditya-bhoye.github.io/Veron/"><img src="https://img.shields.io/badge/Website-FF5A1F?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Veron website" /></a>
         <a href="https://github.com/Aditya-Bhoye/Veron/releases/latest/download/Veron.Setup.exe"><img src="https://img.shields.io/badge/Windows-D4141A?style=for-the-badge" alt="Download Veron for Windows" /></a>
         <a href="https://github.com/Aditya-Bhoye/Veron/releases/latest/download/Veron.apk"><img src="https://img.shields.io/badge/Android-B3261E?style=for-the-badge&logo=android&logoColor=white" alt="Download Veron for Android" /></a>
+        <a href="https://github.com/Aditya-Bhoye/Veron/releases"><img src="https://img.shields.io/github/v/release/Aditya-Bhoye/Veron?style=for-the-badge&label=Version&labelColor=30363D&color=FF5A1F" alt="Latest version" /></a>
       </p>
     </td>
     <td valign="top" width="50%">
@@ -57,6 +58,7 @@
         <a href="https://tryhomedex.app"><img src="https://img.shields.io/badge/Website-0A7CFF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Homedex website" /></a>
         <a href="https://tryhomedex.app/download/windows"><img src="https://img.shields.io/badge/Windows-3B2BFF?style=for-the-badge" alt="Download Homedex for Windows" /></a>
         <a href="https://tryhomedex.app/download/mac"><img src="https://img.shields.io/badge/Mac-0B5CAD?style=for-the-badge&logo=apple&logoColor=white" alt="Download Homedex for Mac" /></a>
+        <a href="https://github.com/Aditya-Bhoye/homedex-releases/releases"><img src="https://img.shields.io/github/v/release/Aditya-Bhoye/homedex-releases?style=for-the-badge&label=Version&labelColor=30363D&color=0A7CFF" alt="Latest version" /></a>
       </p>
     </td>
   </tr>
@@ -69,6 +71,7 @@
       <p>
         <a href="https://github.com/Aditya-Bhoye/Flox/releases/latest/download/Flox.apk"><img src="https://img.shields.io/badge/Android-6A3DFF?style=for-the-badge&logo=android&logoColor=white" alt="Download Flox for Android" /></a>
         <a href="https://github.com/Aditya-Bhoye/Flox"><img src="https://img.shields.io/badge/Repository-0068F8?style=for-the-badge&logo=github&logoColor=white" alt="Flox repository" /></a>
+        <a href="https://github.com/Aditya-Bhoye/Flox/releases"><img src="https://img.shields.io/github/v/release/Aditya-Bhoye/Flox?style=for-the-badge&label=Version&labelColor=30363D&color=6A3DFF" alt="Latest version" /></a>
       </p>
     </td>
     <td valign="top" width="50%">
@@ -78,7 +81,33 @@
       <p><code>Flutter</code> <code>Dart</code> <code>Supabase</code> <code>PostgreSQL</code> <code>Cashfree</code></p>
       <p>
         <a href="https://github.com/Aditya-Bhoye/Aditya-Bhoye/releases/download/ecora-v0.1.0/Ecora.apk"><img src="https://img.shields.io/badge/Download_for_Android-0FAE5A?style=for-the-badge&logo=android&logoColor=white" alt="Download Ecora for Android" /></a>
+        <a href="https://github.com/Aditya-Bhoye/Aditya-Bhoye/releases"><img src="https://img.shields.io/badge/Version-v0.1.0-0FAE5A?style=for-the-badge&labelColor=30363D" alt="Latest version" /></a>
       </p>
+    </td>
+  </tr>
+</table>
+
+## See them in action
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img width="100%" src="assets/demo-veron.webp" alt="Recording of an order being billed in Veron" />
+      <br /><b>Veron: add items and the bill updates live</b>
+    </td>
+    <td align="center" width="50%">
+      <img width="100%" src="assets/demo-homedex.webp" alt="Recording of a photo search in Homedex" />
+      <br /><b>Homedex: find a photo by what is in it</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img width="100%" src="assets/demo-flox.webp" alt="Recording of a split in Flox" />
+      <br /><b>Flox: type it, tap who is in, done</b>
+    </td>
+    <td align="center" width="50%">
+      <img width="100%" src="assets/demo-ecora.webp" alt="Recording of a product page in Ecora" />
+      <br /><b>Ecora: every product has an eco score</b>
     </td>
   </tr>
 </table>
@@ -183,18 +212,24 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aditya-Bhoye/Aditya-Bhoye/output/stats-dark.svg" />
-    <img src="https://raw.githubusercontent.com/Aditya-Bhoye/Aditya-Bhoye/output/stats-light.svg" alt="GitHub stats and top languages" />
+    <img width="49%" src="https://raw.githubusercontent.com/Aditya-Bhoye/Aditya-Bhoye/output/stats-light.svg" alt="GitHub stats and top languages" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aditya-Bhoye/Aditya-Bhoye/output/activity-dark.svg" />
+    <img width="49%" src="https://raw.githubusercontent.com/Aditya-Bhoye/Aditya-Bhoye/output/activity-light.svg" alt="Active days, longest streak, best day and busiest weekdays" />
   </picture>
 </p>
 
-## 3D contribution graph
+## A snake eats my year of commits
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aditya-Bhoye/Aditya-Bhoye/output/profile-3d-dark.svg" />
-    <img width="100%" src="https://raw.githubusercontent.com/Aditya-Bhoye/Aditya-Bhoye/output/profile-3d-light.svg" alt="A 3D graph of contributions in the last year" />
+    <img width="100%" src="https://raw.githubusercontent.com/Aditya-Bhoye/Aditya-Bhoye/output/profile-3d-light.svg" alt="A 3D graph of contributions in the last year, eaten by a snake that grows" />
   </picture>
 </p>
+
+<p align="center"><sub>Each block is a day with contributions. Taller blocks had more. The graph updates every night.</sub></p>
 
 <div align="center">
 

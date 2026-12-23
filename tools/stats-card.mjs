@@ -3,7 +3,7 @@
 //
 //   GH_TOKEN=... node tools/stats-card.mjs [out-dir]
 //
-// Writes stats-dark.svg and stats-light.svg.
+// Writes stats-{dark,light}.svg and activity-{dark,light}.svg.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -19,7 +19,7 @@ if (!TOKEN) throw new Error("GH_TOKEN is not set");
 async function stats() {
   const query = `query($login: String!) {
     user(login: $login) {
-      contributionsCollection { contributionCalendar { totalContributions } }
+      contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date weekday contributionCount } } } }
       repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
         totalCount
         nodes {
@@ -65,17 +65,31 @@ async function stats() {
     repos: user.repositories.totalCount,
     stars: repos.reduce((n, r) => n + r.stargazerCount, 0),
     languages,
+    days: user.contributionsCollection.contributionCalendar.weeks.flatMap((w) => w.contributionDays),
   };
+}
+
+// Streaks, the best day and a total for each weekday.
+function activity(days) {
+  let run = 0, longest = 0, best = days[0];
+  const week = Array(7).fill(0);
+  for (const d of days) {
+    run = d.contributionCount ? run + 1 : 0;
+    longest = Math.max(longest, run);
+    if (d.contributionCount > best.contributionCount) best = d;
+    week[d.weekday] += d.contributionCount;
+  }
+  return { longest, best, week, active: days.filter((d) => d.contributionCount).length };
 }
 
 const THEMES = {
   dark: {
     bg: "#0d1117", border: "#21262d", text: "#e6edf3", muted: "#8b949e", track: "#161b22",
-    accent: "#b98aff", tones: ["#ff7a1a", "#ff3d77", "#9b5cff", "#22b8ff", "#2ee58a"],
+    accent: "#4aa5ff", tones: ["#2f8df5", "#ff5fae", "#ffd23f", "#4fd64a", "#ff7a3d"],
   },
   light: {
     bg: "#ffffff", border: "#d8dee4", text: "#1f2328", muted: "#59636e", track: "#ebedf0",
-    accent: "#7c3aed", tones: ["#f05a00", "#e11d63", "#7c3aed", "#0284c7", "#0f9d58"],
+    accent: "#0a6fe0", tones: ["#0a84ff", "#f0308a", "#f5a700", "#1fae4b", "#ff5a2a"],
   },
 };
 
@@ -138,11 +152,61 @@ ${legend}
 `;
 }
 
-const data = await stats();
+function renderActivity(a, theme) {
+  const t = THEMES[theme];
+  const W = 495;
+  const H = 195;
+  const day = new Date(`${a.best.date}T00:00:00Z`).toLocaleString("en", { day: "numeric", month: "short", timeZone: "UTC" });
+  const rows = [
+    ["Active days (last year)", a.active],
+    ["Longest streak", `${a.longest} day${a.longest === 1 ? "" : "s"}`],
+    ["Best day", `${a.best.contributionCount} on ${day}`],
+  ];
+  const left = rows.map(([label, value], i) => {
+    const y = 78 + i * 38;
+    return `<g class="in" style="animation-delay:${f(0.15 + i * 0.12)}s">` +
+      `<text x="25" y="${y}" font-size="12" fill="${t.muted}">${label}</text>` +
+      `<text x="25" y="${y + 20}" font-size="20" font-weight="700" fill="${t.accent}">${value}</text></g>`;
+  }).join("");
+  // Monday first; the busiest weekday stands out in pink.
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  const max = Math.max(...a.week, 1);
+  const BX = 250;
+  const bars = order.map((d, i) => {
+    const h = Math.max(3, (a.week[d] / max) * 78);
+    const x = BX + i * 32;
+    const top = a.week[d] === max;
+    return `<rect x="${x}" y="72" width="22" height="82" rx="6" fill="${t.track}"/>` +
+      `<rect class="up" x="${x}" y="${f(154 - h)}" width="22" height="${f(h)}" rx="6" fill="${top ? t.tones[1] : t.tones[0]}" style="animation-delay:${f(0.2 + i * 0.08)}s"/>` +
+      `<text x="${x + 11}" y="172" font-size="11" text-anchor="middle" font-weight="${top ? 700 : 400}" fill="${top ? t.text : t.muted}">${"SMTWTFS"[d]}</text>`;
+  }).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${rows.map((r) => r.join(": ")).join(". ")}">
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.in{opacity:0;animation:in .6s ease-out forwards}
+.up{transform-origin:0 154px;transform:scaleY(0);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes up{to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.in,.up{animation:none;opacity:1;transform:none}}
+</style>
+<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${t.bg}" stroke="${t.border}"/>
+<rect x="0.5" y="0.5" width="${W - 1}" height="3" rx="1.5" fill="${t.accent}"/>
+<text x="25" y="38" font-size="16" font-weight="600" fill="${t.text}">Coding rhythm</text>
+<text x="${BX}" y="38" font-size="16" font-weight="600" fill="${t.text}">Busiest weekdays</text>
+<text x="${BX}" y="54" font-size="10" fill="${t.muted}">contributions by day of the week</text>
+${left}
+${bars}
+</svg>
+`;
+}
+
+const { days, ...data } = await stats();
+const rhythm = activity(days);
 mkdirSync(OUT, { recursive: true });
 for (const theme of Object.keys(THEMES)) {
   const file = join(OUT, `stats-${theme}.svg`);
   writeFileSync(file, render(data, theme));
+  writeFileSync(join(OUT, `activity-${theme}.svg`), renderActivity(rhythm, theme));
   console.log(file);
 }
 console.log(JSON.stringify(data));
