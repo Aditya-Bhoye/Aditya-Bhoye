@@ -1,4 +1,4 @@
-"""Builds assets/hero.svg: a sky banner with floating 3D shapes and app logos.
+"""Builds assets/banner.svg: a sky banner with floating 3D shapes and app logos.
 
   python tools/hero/build.py Fredoka.ttf     (run from the repository root)
 
@@ -115,5 +115,5 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 </g>
 </svg>
 '''
-open("assets/hero.svg", "w", encoding="utf-8", newline="\n").write(svg)
+open("assets/banner.svg", "w", encoding="utf-8", newline="\n").write(svg)
 print("name width", round(nw), "| svg KB", len(svg) // 1024)
