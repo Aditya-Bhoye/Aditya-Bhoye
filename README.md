@@ -30,39 +30,48 @@
   </tr>
 </table>
 
-## Featured: Veron
+## Featured: Veron and Homedex
 
 <table>
   <tr>
-    <td colspan="2">
-      <img src="assets/veron-logo.png" width="72" height="72" align="left" alt="Veron logo" />
-      <h3>Veron</h3>
+    <td valign="top" width="50%">
+      <h3><img src="assets/veron-logo.png" width="48" height="48" align="middle" alt="Veron logo" />&nbsp; Veron</h3>
       <p>A point-of-sale and business management system for bars. It runs in production in a bar in Pune.</p>
-      <br clear="left" />
       <p>Veron has a desktop till app and a phone app. It does billing, inventory, staff roles and customer credit (udhaar).</p>
     </td>
+    <td valign="top" width="50%">
+      <h3><img src="assets/homedex-logo.png" width="48" height="48" align="middle" alt="Homedex logo" />&nbsp; Homedex</h3>
+      <p>A desktop file manager for Windows and Mac that finds files by what is inside them.</p>
+      <p>Homedex searches photos by description, reads the text in screenshots and clears duplicates. Search runs on the computer and works offline.</p>
+    </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
+    <td align="center" valign="middle" width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/laptop-dark.gif" />
-        <img width="100%" src="assets/laptop-light.gif" alt="A line drawing of a laptop" />
+        <img width="48%" src="assets/laptop-light.gif" alt="A line drawing of a laptop" />
       </picture>
-      <br /><b>Desktop till</b>
-    </td>
-    <td align="center" width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/phone-dark.gif" />
-        <img width="100%" src="assets/phone-light.gif" alt="A line drawing of a phone in layers" />
+        <img width="48%" src="assets/phone-light.gif" alt="A line drawing of a phone in layers" />
       </picture>
-      <br /><b>Phone app</b>
+      <br /><b>Desktop till and phone app</b>
+    </td>
+    <td align="center" valign="middle" width="50%">
+      <img width="100%" src="assets/homedex-search.png" alt="Homedex search results for dog on the beach, showing three beach photos" />
+      <br /><b>Search by what is in the photo</b>
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">
+    <td align="center" valign="top" width="50%">
       <p><code>Flutter</code> <code>Dart</code> <code>Supabase</code> <code>PostgreSQL</code></p>
       <a href="https://aditya-bhoye.github.io/Veron/"><img src="https://img.shields.io/badge/Website-Open-FF5722?style=for-the-badge" alt="Veron website" /></a>
       <a href="https://github.com/Aditya-Bhoye/Veron"><img src="https://img.shields.io/badge/Repository-View-D4141A?style=for-the-badge&logo=github&logoColor=white" alt="Veron repository" /></a>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <p><code>Tauri</code> <code>Rust</code> <code>React</code> <code>TypeScript</code> <code>SQLite</code> <code>ONNX</code></p>
+      <a href="https://tryhomedex.app"><img src="https://img.shields.io/badge/Website-Open-007AFC?style=for-the-badge" alt="Homedex website" /></a>
+      <a href="https://github.com/Aditya-Bhoye/homedex-releases"><img src="https://img.shields.io/badge/Releases-View-0B5CAD?style=for-the-badge&logo=github&logoColor=white" alt="Homedex releases" /></a>
     </td>
   </tr>
 </table>
@@ -128,6 +137,20 @@
 <table>
   <tr>
     <td valign="top" width="50%">
+      <h3><img src="assets/flox-logo.png" width="48" height="48" align="middle" alt="Flox logo" />&nbsp; <a href="https://github.com/Aditya-Bhoye/Flox">Flox</a></h3>
+      <p>A mobile app splits expenses with friends and shows who owes whom. It emails each user a monthly summary.</p>
+      <p><code>Flutter</code> <code>Dart</code> <code>Supabase</code> <code>PostgreSQL</code></p>
+      <a href="https://github.com/Aditya-Bhoye/Flox/releases/latest/download/Flox.apk">Download for Android</a> · <a href="https://github.com/Aditya-Bhoye/Flox">Repository</a>
+    </td>
+    <td valign="top" width="50%">
+      <h3><img src="assets/ecora-logo.png" width="48" height="48" align="middle" alt="Ecora logo" />&nbsp; Ecora</h3>
+      <p>A marketplace app for eco-friendly products. Each product has an eco score from 0 to 100. Buyers pay by UPI, card or cash on delivery.</p>
+      <p><code>Flutter</code> <code>Dart</code> <code>Supabase</code> <code>PostgreSQL</code> <code>Cashfree</code></p>
+      <sub>Android app, private code</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
       <h3><a href="https://github.com/Aditya-Bhoye/Pulmoscan">PulmoScan</a></h3>
       <p>A web app classifies lung CT scans as normal, benign or malignant. It uses a ResNet-50 model.</p>
       <p><code>Python</code> <code>PyTorch</code> <code>Flask</code> <code>Firebase</code></p>
@@ -142,20 +165,12 @@
   </tr>
   <tr>
     <td valign="top" width="50%">
-      <h3><a href="https://github.com/Aditya-Bhoye/Flox">Flox</a></h3>
-      <p>A mobile app splits group expenses and predicts loan approval.</p>
-      <p><code>Flutter</code> <code>Dart</code> <code>Supabase</code> <code>Python</code> <code>scikit-learn</code> <code>FastAPI</code></p>
-      <a href="https://github.com/Aditya-Bhoye/Flox">Repository</a>
-    </td>
-    <td valign="top" width="50%">
       <h3><a href="https://github.com/Pranav-Harad/smartcharity">SmartCharity</a></h3>
       <p>A donation platform stamps each donation with a SHA-256 audit hash. Gemini writes the impact stories.</p>
       <p><code>React</code> <code>Tailwind</code> <code>Spring Boot</code> <code>MongoDB</code> <code>JWT</code> <code>Docker</code></p>
       <a href="https://smartcharity.vercel.app">Live</a> · <a href="https://github.com/Pranav-Harad/smartcharity">Repository</a> · <sub>Team project with Pranav Harad</sub>
     </td>
-  </tr>
-  <tr>
-    <td valign="top" colspan="2">
+    <td valign="top" width="50%">
       <h3><a href="https://github.com/Aditya-Bhoye/Library-Management-System-Java">Library Management System</a></h3>
       <p>A console app issues books and saves records with serialization.</p>
       <p><code>Java</code> <code>Maven</code></p>
