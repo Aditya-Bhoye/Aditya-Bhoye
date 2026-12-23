@@ -71,11 +71,11 @@ async function stats() {
 const THEMES = {
   dark: {
     bg: "#0d1117", border: "#21262d", text: "#e6edf3", muted: "#8b949e", track: "#161b22",
-    accent: "#ff5722", tones: ["#ff5722", "#ff8a65", "#d4141a", "#b33a16", "#ffccbc"],
+    accent: "#b98aff", tones: ["#ff7a1a", "#ff3d77", "#9b5cff", "#22b8ff", "#2ee58a"],
   },
   light: {
     bg: "#ffffff", border: "#d8dee4", text: "#1f2328", muted: "#59636e", track: "#ebedf0",
-    accent: "#d4141a", tones: ["#ff5722", "#d4141a", "#ff8a65", "#8b0a0a", "#ffab91"],
+    accent: "#7c3aed", tones: ["#f05a00", "#e11d63", "#7c3aed", "#0284c7", "#0f9d58"],
   },
 };
 

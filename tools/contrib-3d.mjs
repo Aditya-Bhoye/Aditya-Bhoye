@@ -122,13 +122,13 @@ function route(cells) {
 const THEMES = {
   dark: {
     bg: "#0d1117", tile: "#161b22", tileEdge: "#21262d", text: "#e6edf3", muted: "#8b949e",
-    levels: ["#7a2a12", "#b33a16", "#e04a1c", "#ff5722"],
-    head: "#ffe3d9", body: "#ff8a65",
+    levels: ["#4c2a9e", "#9b5cff", "#ff3d77", "#ff9a3d"],
+    head: "#e0f6ff", body: "#22b8ff",
   },
   light: {
     bg: "#ffffff", tile: "#ebedf0", tileEdge: "#d8dce1", text: "#1f2328", muted: "#59636e",
-    levels: ["#ffab91", "#ff7043", "#f4511e", "#d4141a"],
-    head: "#ff5722", body: "#8b0a0a",
+    levels: ["#c4b5fd", "#8b5cf6", "#ec4899", "#f97316"],
+    head: "#0284c7", body: "#075985",
   },
 };
 
