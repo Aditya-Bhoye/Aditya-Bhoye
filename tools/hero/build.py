@@ -1,10 +1,10 @@
-"""Builds assets/banner-v2.svg: a sky banner with floating 3D shapes and app logos.
+"""Builds assets/banner-v3.svg: a sky banner with floating 3D shapes and app logos.
 
-  python tools/hero/build.py PlusJakartaSans.ttf     (run from the repository root)
+  python tools/hero/build.py Manrope.ttf     (run from the repository root)
 
 sprites.webp is a 4x3 sheet of 440 px renders made by scene.js (three.js),
 with soft shadows added by shadow.py.
-Text is drawn as outlines from Plus Jakarta Sans (SIL Open Font License), so it looks
+Text is drawn as outlines from Manrope (SIL Open Font License), so it looks
 the same on every device. CSS and SMIL only, so it plays in a README <img>.
 """
 import sys, io, math, random, base64, os
@@ -115,5 +115,5 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 </g>
 </svg>
 '''
-open(sys.argv[2] if len(sys.argv) > 2 else "assets/banner-v2.svg", "w", encoding="utf-8", newline="\n").write(svg)
+open(sys.argv[2] if len(sys.argv) > 2 else "assets/banner-v3.svg", "w", encoding="utf-8", newline="\n").write(svg)
 print("name width", round(nw), "| svg KB", len(svg) // 1024)

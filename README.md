@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner-v2.svg" width="100%" alt="Aditya Bhoye. Founder of Veron and Homedex. Full-stack and machine learning engineer." />
+<img src="assets/banner-v3.svg" width="100%" alt="Aditya Bhoye. Founder of Veron and Homedex. Full-stack and machine learning engineer." />
 
 <br />
 
