@@ -8,8 +8,6 @@
 
 </div>
 
-<img src="assets/divider.svg" width="100%" height="4" alt="" />
-
 ## About
 
 <table>
@@ -34,8 +32,6 @@
     </td>
   </tr>
 </table>
-
-<img src="assets/divider.svg" width="100%" height="4" alt="" />
 
 ## Featured apps
 
@@ -86,8 +82,6 @@
     </td>
   </tr>
 </table>
-
-<img src="assets/divider.svg" width="100%" height="4" alt="" />
 
 ## Tech stack
 
@@ -151,8 +145,6 @@
   </tr>
 </table>
 
-<img src="assets/divider.svg" width="100%" height="4" alt="" />
-
 ## More projects
 
 <table>
@@ -186,8 +178,6 @@
   </tr>
 </table>
 
-<img src="assets/divider.svg" width="100%" height="4" alt="" />
-
 ## GitHub stats
 
 <p align="center">
@@ -197,8 +187,6 @@
   </picture>
 </p>
 
-<img src="assets/divider.svg" width="100%" height="4" alt="" />
-
 ## 3D contribution graph
 
 <p align="center">
@@ -207,8 +195,6 @@
     <img width="100%" src="https://raw.githubusercontent.com/Aditya-Bhoye/Aditya-Bhoye/output/profile-3d-light.svg" alt="A 3D graph of contributions in the last year" />
   </picture>
 </p>
-
-<img src="assets/divider.svg" width="100%" height="4" alt="" />
 
 <div align="center">
 
