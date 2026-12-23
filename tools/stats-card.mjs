@@ -21,10 +21,9 @@ async function stats() {
     user(login: $login) {
       contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date weekday contributionCount } } } }
       repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
-        totalCount
         nodes {
           isFork
-          stargazerCount
+          releases(first: 100) { nodes { tagName isDraft } }
           languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
             edges { size node { name } }
           }
@@ -60,10 +59,15 @@ async function stats() {
   const sum = top.reduce((n, [, v]) => n + v, 0) || 1;
   const languages = top.map(([name, v]) => ({ name, share: v / sum }));
 
+  const shipped = repos.filter((r) => !r.isFork).map((r) =>
+    r.releases.nodes.filter((x) => !x.isDraft && /^([a-z]+-)?v\d/.test(x.tagName)).length);
+
   return {
     contributions: user.contributionsCollection.contributionCalendar.totalContributions,
-    repos: user.repositories.totalCount,
-    stars: repos.reduce((n, r) => n + r.stargazerCount, 0),
+    // Each app publishes its releases from one repository. Only version
+    // tags count (v1.2.3, ecora-v0.1.0), not model packs or test builds.
+    apps: shipped.filter((n) => n > 0).length,
+    releases: shipped.reduce((a, b) => a + b, 0),
     languages,
     days: user.contributionsCollection.contributionCalendar.weeks.flatMap((w) => w.contributionDays),
   };
@@ -102,8 +106,8 @@ function render(s, theme) {
   const H = 195;
   const rows = [
     ["Contributions (last year)", s.contributions],
-    ["Public repositories", s.repos],
-    ["Stars earned", s.stars],
+    ["Apps shipped", s.apps],
+    ["Versions released", s.releases],
   ];
   const left = rows.map(([label, value], i) => {
     const y = 78 + i * 38;
